@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanush Gupta | Game Designer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      cursor: default;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,140,255,0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.05), transparent 30%),
+        #050505;
+      animation: backgroundMove 12s ease infinite alternate;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 20px;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 3px 3px;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      background: rgba(0,0,0,0.35);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav h1 {
+      font-size: 1rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    nav a {
+      color: #bbb;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .hero {
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8%;
+      position: relative;
+      background:
+        radial-gradient(circle at top right, rgba(0,120,255,0.2), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,0.08), transparent 25%),
+        #050505;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 320px;
+      max-width: 900px;
+      z-index: 2;
+    }
+
+    .hero-image {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 300px;
+      position: relative;
+    }
+
+    .image-frame {
+      width: 420px;
+      height: 520px;
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      animation: float 6s ease-in-out infinite;
+      box-shadow: 0 0 80px rgba(255,255,255,0.08);
+    }
+
+    .image-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: translateX(-100%);
+      animation: shine 5s infinite;
+      z-index: 2;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(10%) contrast(1.05);
+      transition: 0.5s ease;
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0%) contrast(1.1);
+    }
+
+    @keyframes shine {
+      0% {
+        transform: translateX(-120%);
+      }
+
+      100% {
+        transform: translateX(120%);
+      }
+    }
+
+    .tag {
+      color: #888;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 0.9;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #aaa;
+    }
+
+    .hero-buttons {
+      align-items: center;
+      margin-top: 45px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 34px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: 0.35s ease;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-primary {
+      background: white;
+      color: black;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      color: white;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    section {
+      padding: 130px 8%;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 3.5rem;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      color: #8a8a8a;
+      max-width: 800px;
+      line-height: 1.9;
+      margin-bottom: 70px;
+      font-size: 1.1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .glass-card {
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      transition: 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .glass-card h3 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .glass-card p {
+      color: #9f9f9f;
+      line-height: 1.8;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      min-height: 420px;
+      padding: 35px;
+      transition: 0.4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px) scale(1.01);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .project-number {
+      font-size: 5rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.08);
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .project-card h3 {
+      font-size: 2rem;
+      margin-top: 80px;
+      margin-bottom: 20px;
+    }
+
+    .project-card p {
+      color: #a1a1a1;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 35px;
+    }
+
+    .tags span {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #d4d4d4;
+      font-size: 0.85rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      text-decoration: none;
+      color: white;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s ease;
+    }
+
+    .project-links a:hover {
+      background: white;
+      color: black;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .timeline-item {
+      padding: 35px;
+      border-left: 2px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 25px 25px 0;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .timeline-item p {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .skills span {
+      padding: 16px 22px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #ddd;
+    }
+
+    footer {
+      padding: 50px 8%;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #777;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s ease;
+    }
+
+    .fade-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes backgroundMove {
+      0% {
+        background-position: left top;
+      }
+
+      100% {
+        background-position: right bottom;
+      }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @keyframes glow {
+      0% {
+        box-shadow: 0 0 0 rgba(255,255,255,0);
+      }
+
+      50% {
+        box-shadow: 0 0 35px rgba(255,255,255,0.08);
+      }
+
+      100% {
+        box-shadow: 0 0 0 rgba(255,255,255,0);
+      }
+    }
+
+    .project-card {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .project-card:nth-child(2) {
+      animation-delay: 1s;
+    }
+
+    .project-card:nth-child(3) {
+      animation-delay: 2s;
+    }
+
+    .project-card:nth-child(4) {
+      animation-delay: 3s;
+    }
+
+    .project-card:nth-child(5) {
+      animation-delay: 4s;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.06), transparent);
+      transform: translateX(-100%);
+      transition: 0.8s;
+    }
+
+    .project-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .glass-card:hover,
+    .project-card:hover {
+      animation: glow 2s infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+      top: -200px;
+      right: -150px;
+      filter: blur(20px);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.7s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    nav {
+      transition: 0.4s ease;
+    }
+
+    nav.scrolled {
+      padding: 18px 8%;
+      background: rgba(0,0,0,0.75);
+    }
+
+    .skills span,
+    .tags span {
+      transition: 0.3s ease;
+    }
+
+    .skills span:hover,
+    .tags span:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .timeline-item {
+      transition: 0.4s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(10px);
+      border-left-color: white;
+      background: rgba(255,255,255,0.06);
+    }
+
+    @media(max-width: 1100px) {
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-image {
+        width: 100%;
+      }
+
+      .image-frame {
+        width: 320px;
+        height: 420px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .hero {
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .image-frame {
+        width: 280px;
+        height: 360px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero h2 {
+        font-size: 4rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <nav>
+    <h1>TANUSH</h1>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:60px; flex-wrap:wrap; width:100%; max-width:1400px;">
+
+      <div class="hero-content fade-up">
+      <p class="tag">Game Design • Animation • Creative Development</p>
+
+      <h2>
+        TANUSH<br>
+        GUPTA
+      </h2>
+
+      <p>
+        Aspiring Game Designer and Creative Developer from Lucknow, India. Focused on immersive digital experiences, cinematic interfaces, interactive storytelling, and visually driven frontend development. Which is a very sophisticated way of saying “I enjoy making screens look dangerously cool.”
+      </p>
+
+      <div class="hero-buttons">
+        <a href="https://www.instagram.com/tanush.who_/" target="_blank" class="btn btn-primary">Instagram Profile</a>
+        <a href="#projects" class="btn btn-secondary">View Projects</a>
+      </div>
+    </div>
+
+      <div class="hero-image fade-up">
+        <div class="image-frame">
+          <img src="mee.jpg" alt="Tanush Gupta">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="fade-up">
+      <h2 class="section-title">About Me</h2>
+
+      <p class="section-subtitle">
+        I completed my schooling from The Millennium School, Lucknow. After 10th grade, I pursued PCM with Computer Science and developed a strong interest in digital creativity, visual design, and interactive technology. I am now pursuing a B.DES in Game Design & Animation at ACAD Indore.
+      </p>
+
+      <div class="about-grid">
+        <div class="glass-card">
+          <h3>86%</h3>
+          <p>Class 10th Percentage</p>
+        </div>
+
+        <div class="glass-card">
+          <h3>63%</h3>
+          <p>Class 12th Percentage</p>
+        </div>
+
+        <div class="glass-card">
+          <h3>6 Aug 2008</h3>
+          <p>Date of Birth</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="fade-up">
+      <h2 class="section-title">Featured Projects</h2>
+
+      <p class="section-subtitle">
+        A collection of frontend experiences, premium interfaces, and branding-focused web projects developed with modern design aesthetics inspired by cinematic game interfaces and contemporary digital studios.
+      </p>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-number">01</div>
+          <h3>Number Cruncher</h3>
+
+          <p>
+            Premium educational website focused on modern UI structure, responsive layouts, and professional presentation.
+          </p>
+
+          <div class="tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Responsive UI</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://number-cruncher-site-chi.vercel.app/" target="_blank">Go to website</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-number">02</div>
+          <h3>Vedika Portfolio</h3>
+
+          <p>
+            Editorial-style luxury portfolio website inspired by high-fashion digital experiences and cinematic layouts.
+          </p>
+
+          <div class="tags">
+            <span>Luxury UI</span>
+            <span>Animations</span>
+            <span>Editorial Design</span>
+            <span>Frontend</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://vedikasportfolio.vercel.app/" target="_blank">Go to website</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-number">03</div>
+          <h3>RS Automobiles</h3>
+
+          <p>
+            Business-focused automobile website designed with clean branding, service presentation, and premium aesthetics.
+          </p>
+
+          <div class="tags">
+            <span>Branding</span>
+            <span>Business UI</span>
+            <span>Responsive</span>
+            <span>Modern Layout</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://rs-ebon.vercel.app/" target="_blank">Go to website</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-number">04</div>
+          <h3>7YUG</h3>
+
+          <p>
+            Contemporary brand-focused website with strong visual identity and modern landing page interactions.
+          </p>
+
+          <div class="tags">
+            <span>Landing Page</span>
+            <span>Creative UI</span>
+            <span>Modern Design</span>
+            <span>Interactive</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://7yug.co.in/" target="_blank">Go to website</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-number">05</div>
+          <h3>Sanjay Associates</h3>
+
+          <p>
+            Corporate-style professional business website focused on trust, structure, and premium client presentation.
+          </p>
+
+          <div class="tags">
+            <span>Corporate UI</span>
+            <span>Frontend</span>
+            <span>Professional Design</span>
+            <span>Business Website</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://sanjayassociates.vercel.app/" target="_blank">Go to website</a>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="fade-up">
+      <h2 class="section-title">Education</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <h3>The Millennium School, Lucknow</h3>
+          <p>
+            Completed schooling with PCM and Computer Science after 10th grade. Built strong foundations in logic, creativity, and digital problem solving.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>ACAD Indore</h3>
+          <p>
+            Pursuing B.DES in Game Design & Animation with focus on immersive experiences, storytelling, animation pipelines, and visual interaction design.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="fade-up">
+      <h2 class="section-title">Skills</h2>
+
+      <p class="section-subtitle">
+        Blending creative direction with technical execution because modern digital experiences apparently require humans to be designers, developers, storytellers, and part-time sleep-deprived philosophers simultaneously.
+      </p>
+
+      <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Responsive Design</span>
+        <span>UI Design</span>
+        <span>Creative Storytelling</span>
+        <span>Animation Concepts</span>
+        <span>Game Design</span>
+        <span>Visual Design</span>
+        <span>Frontend Development</span>
+        <span>Brand Identity</span>
+        <span>GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      © 2026 Tanush Gupta • Aspiring Game Designer & Creative Developer
+    </p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+
+      if(window.scrollY > 50){
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.transform = `perspective(1000px) rotateX(${-(y - rect.height/2)/25}deg) rotateY(${(x - rect.width/2)/25}deg) scale(1.03)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+    const fadeElements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
